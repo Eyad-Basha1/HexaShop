@@ -1,0 +1,65 @@
+/* Overrides for the React/Next.js port of the Hexashop template.
+   The original template toggled the mobile nav with jQuery's slideToggle
+   (inline styles). Here the Navbar component toggles a plain "active"
+   class instead, so we need matching display rules. */
+
+@media (max-width: 767px) {
+  .header-area .main-nav .nav {
+    display: none;
+  }
+  .header-area .main-nav .nav.active {
+    display: block !important;
+  }
+}
+
+/* Keep header content clickable above content on all pages */
+.header-area {
+  position: relative;
+  z-index: 999;
+}
+
+/* Product grid used on category/product listing pages */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+@media (max-width: 991px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.product-grid .item {
+  width: 100%;
+}
+
+a.logo {
+  cursor: pointer;
+}
+
+.menu-trigger {
+  cursor: pointer;
+}
+
+.submenu {
+  cursor: pointer;
+}
+
+/* Dark variant of main-border-button for use on light backgrounds */
+.main-border-button.dark-button a {
+  color: #2a2a2a;
+  border-color: #2a2a2a;
+}
+
+.main-border-button.dark-button a:hover {
+  background-color: #2a2a2a;
+  color: #fff;
+}
