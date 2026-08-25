@@ -1,9 +1,25 @@
-import Link from "next/link";
+"use client";
 
-export default function ProductCard({ product }: { product: any }) {
+import Link from "next/link";
+import FavoriteButton from "@/components/FavoriteButton/FavoriteButton";
+
+export default function ProductCard({
+  product,
+  showStars = true,
+}: {
+  product: any;
+  showStars?: boolean;
+}) {
   return (
     <div className="item">
       <div className="thumb">
+        <FavoriteButton
+          id={product.id}
+          name={product.name}
+          image={product.image}
+          price={product.price}
+          category={product.category}
+        />
         <div className="hover-content">
           <ul>
             <li>
@@ -28,17 +44,19 @@ export default function ProductCard({ product }: { product: any }) {
         </Link>
       </div>
       <div className="down-content">
+        {showStars && (
+          <ul className="stars">
+            <li><i className="fa fa-star"></i></li>
+            <li><i className="fa fa-star"></i></li>
+            <li><i className="fa fa-star"></i></li>
+            <li><i className="fa fa-star"></i></li>
+            <li><i className="fa fa-star"></i></li>
+          </ul>
+        )}
         <Link href={`/product/${product.id}`}>
           <h4>{product.name}</h4>
         </Link>
         <span>${product.price.toFixed(2)}</span>
-        <ul className="stars">
-          <li><i className="fa fa-star"></i></li>
-          <li><i className="fa fa-star"></i></li>
-          <li><i className="fa fa-star"></i></li>
-          <li><i className="fa fa-star"></i></li>
-          <li><i className="fa fa-star"></i></li>
-        </ul>
       </div>
     </div>
   );

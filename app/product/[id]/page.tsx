@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import PageHeading from "@/components/PageHeading/PageHeading";
 import ProductCard from "@/components/ProductCard/ProductCard";
+import FavoriteButton from "@/components/FavoriteButton/FavoriteButton";
+import ProductOptions from "./components/ProductOptions";
 import { getProductById, products } from "@/data/products";
 
 export function generateStaticParams() {
@@ -56,7 +59,16 @@ export default async function SingleProductPage({
             </div>
             <div className="col-lg-4">
               <div className="right-content">
-                <h4>{product.name}</h4>
+                <div className="product-title-row">
+                  <h4>{product.name}</h4>
+                  <FavoriteButton
+                    id={product.id}
+                    name={product.name}
+                    image={product.image}
+                    price={product.price}
+                    category={product.category}
+                  />
+                </div>
                 <span className="price">
                   ${product.price.toFixed(2)}
                 </span>
@@ -84,12 +96,7 @@ export default async function SingleProductPage({
                     Free shipping on orders over $100. Easy 30-day returns.
                   </p>
                 </div>
-                <div className="total">
-                  <h4>Total: ${product.price.toFixed(2)}</h4>
-                  <div className="main-border-button">
-                    <a href="#">Add To Cart</a>
-                  </div>
-                </div>
+                <ProductOptions product={product} />
               </div>
             </div>
           </div>
@@ -97,21 +104,28 @@ export default async function SingleProductPage({
       </section>
 
       {related.length > 0 && (
-        <section className="section">
+        <section className="section" id="product-related">
           <div className="container">
             <div className="row">
-              <div className="col-lg-6">
-                <div className="section-heading">
-                  <h2>You May Also Like</h2>
-                  <span>More from the {product.category} collection.</span>
+              <div className="col-lg-12">
+                <div className="related-heading-row">
+                  <div className="section-heading">
+                    <h2>You May Also Like</h2>
+                    <span>
+                      More from the {product.category} collection.
+                    </span>
+                  </div>
+                  <div className="main-border-button dark-button">
+                    <Link href={`/${product.category}`}>View All</Link>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
           <div className="container">
-            <div className="product-grid">
+            <div className="product-grid related-products">
               {related.map((p) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductCard key={p.id} product={p} showStars={false} />
               ))}
             </div>
           </div>

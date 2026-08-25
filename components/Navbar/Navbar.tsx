@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useCart } from "@/components/Cart/CartContext";
+import { useFavorites } from "@/components/Favorites/FavoritesContext";
 
 const pagesLinks = [
   { href: "/about", label: "About Us" },
@@ -14,6 +16,8 @@ const pagesLinks = [
 export default function Navbar({ scrolled }: { scrolled?: boolean }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { count } = useCart();
+  const { count: favCount } = useFavorites();
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -62,6 +66,22 @@ export default function Navbar({ scrolled }: { scrolled?: boolean }) {
         <li>
           <Link href="/#explore" className={isActive("/#explore") ? "active" : ""} onClick={closeMenu}>
             Explore
+          </Link>
+        </li>
+        <li>
+          <Link href="/cart" className={isActive("/cart") ? "active" : ""} onClick={closeMenu}>
+            Cart
+            {count > 0 && (
+              <span className="cart-badge">{count > 99 ? "99+" : count}</span>
+            )}
+          </Link>
+        </li>
+        <li>
+          <Link href="/favorites" className={isActive("/favorites") ? "active" : ""} onClick={closeMenu}>
+            <i className="fa fa-heart-o"></i>
+            {favCount > 0 && (
+              <span className="cart-badge">{favCount > 99 ? "99+" : favCount}</span>
+            )}
           </Link>
         </li>
       </ul>

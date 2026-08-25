@@ -1,5 +1,7 @@
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import { CartProvider } from "@/components/Cart/CartContext";
+import { FavoritesProvider } from "@/components/Favorites/FavoritesContext";
 import "./globals.css";
 
 export const metadata = {
@@ -49,9 +51,13 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <Header />
-        {children}
-        <Footer />
+        <CartProvider>
+          <FavoritesProvider>
+            <Header />
+            {children}
+            <Footer />
+          </FavoritesProvider>
+        </CartProvider>
       </body>
     </html>
   );
