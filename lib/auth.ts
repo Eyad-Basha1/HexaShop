@@ -8,13 +8,31 @@ export type AdminCredentials = {
   role: string;
 };
 
+/**
+ * Public demo login for the admin screens.
+ * This is not a secret and not real authentication: the "session" is a plain
+ * cookie, and the only check is the comparison in isValidAdmin() below.
+ */
+export const DEMO_ADMIN_CREDENTIALS: AdminCredentials = {
+  email: "demo@hexashop.dev",
+  password: "demo1234",
+  role: "admin",
+};
+
 export const adminCredentials: AdminCredentials = {
-  email: process.env.ADMIN_EMAIL || "",
-  password: process.env.ADMIN_PASSWORD || "",
-  role: process.env.ADMIN_ROLE || "admin",
+  email: process.env.ADMIN_EMAIL || DEMO_ADMIN_CREDENTIALS.email,
+  password: process.env.ADMIN_PASSWORD || DEMO_ADMIN_CREDENTIALS.password,
+  role: process.env.ADMIN_ROLE || DEMO_ADMIN_CREDENTIALS.role,
 };
 
 export function isValidAdmin(email: string, password: string): boolean {
+  if (
+    email === DEMO_ADMIN_CREDENTIALS.email &&
+    password === DEMO_ADMIN_CREDENTIALS.password
+  ) {
+    return true;
+  }
+
   return (
     email === adminCredentials.email &&
     password === adminCredentials.password &&
